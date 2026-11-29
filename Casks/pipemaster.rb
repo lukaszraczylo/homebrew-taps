@@ -24,7 +24,7 @@ cask "pipemaster" do
   end
 
   name "pipemaster"
-  desc "Convert CI/CD pipelines between nine providers, with a loss report for every feature"
+  desc "Convert CI/CD pipelines between nine providers with a loss report"
   homepage "https://pipemaster.raczylo.com"
 
   livecheck do
