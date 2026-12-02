@@ -156,6 +156,22 @@
                 <ul class="projects">
                     <!-- CASKS_START -->
 
+                    <!-- claude-switcher -->
+                    <li class="project">
+                        <div class="project-head">
+                            <h3>claude-switcher</h3>
+                            <span class="meta">v0.2.5 &middot; CLI</span>
+                            <span class="project-links">
+                                <a href="https://github.com/lukaszraczylo/claude-switcher">GitHub</a>
+                            </span>
+                        </div>
+                        <p>Per-directory Claude Code accounts that share one ~/.claude</p>
+                        <div class="cmd">
+                            <pre><code>brew install --cask lukaszraczylo/taps/claude-switcher</code></pre>
+                            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+
                     <!-- harness-sync -->
                     <li class="project">
                         <div class="project-head">
@@ -285,6 +301,7 @@
                 <div class="cmd">
                     <pre><code>tap "lukaszraczylo/taps"
 <!-- BREWFILE_START -->
+cask "claude-switcher"
 cask "harness-sync"
 cask "kportal"
 cask "lolcathost"
