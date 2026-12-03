@@ -14,7 +14,8 @@ TEMP_FILE="${DOCS_DIR}/casks_temp.html"
 BREWFILE_TEMP="${DOCS_DIR}/brewfile_temp.txt"
 
 # Per-cask metadata: category label and optional docs site
-get_category() {
+get_category()
+{
   case "$1" in
     kportal) echo "Kubernetes" ;;
     lolcathost) echo "Hosts" ;;
@@ -26,7 +27,8 @@ get_category() {
   esac
 }
 
-get_docs_url() {
+get_docs_url()
+{
   case "$1" in
     kportal) echo "https://kportal.raczylo.com" ;;
     lolcathost) echo "https://lolcathost.raczylo.com" ;;
@@ -35,7 +37,8 @@ get_docs_url() {
 }
 
 # Cask name differs from the GitHub repository name for some projects
-get_repo() {
+get_repo()
+{
   case "$1" in
     readitall) echo "mcp-readitall" ;;
     mcp-filepuff) echo "filepuff-mcp" ;;
@@ -43,7 +46,8 @@ get_repo() {
   esac
 }
 
-html_escape() {
+html_escape()
+{
   local s="$1"
   s="${s//&/&amp;}"
   s="${s//</&lt;}"
@@ -51,7 +55,8 @@ html_escape() {
   echo "${s}"
 }
 
-generate_cask_card() {
+generate_cask_card()
+{
   local name="$1"
   local version="$2"
   local desc
