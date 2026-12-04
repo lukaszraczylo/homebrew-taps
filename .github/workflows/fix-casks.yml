@@ -35,6 +35,22 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add Casks/
           git commit -m "fix(casks): rewrite postflight to postflight_steps"
-          # Another push to main may have landed while this job ran.
-          git pull --rebase origin main
-          git push
+          # docs.yml and GoReleaser cask pushes from other repos also push to
+          # main, so a push is rejected when main moves mid-run. Rebase, retry,
+          # and re-apply the rewrite against the new head each time.
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            git reset --hard origin/main
+            scripts/fix-casks.sh
+            if git diff --quiet Casks/; then
+              exit 0
+            fi
+            git add Casks/
+            git commit -m "fix(casks): rewrite postflight to postflight_steps"
+            sleep $((attempt * 5))
+          done
+          echo "could not push after 5 attempts" >&2
+          exit 1
