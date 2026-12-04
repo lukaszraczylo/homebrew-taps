@@ -50,21 +50,24 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add docs/
           git commit -m "docs: auto-update documentation from casks"
-          for attempt in 1 2 3 4; do
-            if git pull --rebase origin main; then
-              git push && exit 0
-            else
-              git rebase --abort || true
-              git reset --hard origin/main
-              ./scripts/generate-docs.sh
-              git diff --quiet docs/index.html && exit 0
-              git add docs/
-              git commit -m "docs: auto-update documentation from casks"
-              git push && exit 0
+          # fix-casks.yml and GoReleaser cask pushes from other repos also push
+          # to main. A rejected push must retry, not fail the run: with bash -e a
+          # bare `git push` would abort the loop.
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then
+              exit 0
             fi
+            git rebase --abort 2>/dev/null || true
+            git reset --hard origin/main
+            ./scripts/generate-docs.sh
+            if git diff --quiet docs/index.html; then
+              exit 0
+            fi
+            git add docs/
+            git commit -m "docs: auto-update documentation from casks"
             sleep $((attempt * 5))
           done
-          echo "could not push after 4 attempts" >&2
+          echo "could not push after 5 attempts" >&2
           exit 1
 
   deploy-pages:
