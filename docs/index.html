@@ -156,6 +156,22 @@
                 <ul class="projects">
                     <!-- CASKS_START -->
 
+                    <!-- agent-collab -->
+                    <li class="project">
+                        <div class="project-head">
+                            <h3>agent-collab</h3>
+                            <span class="meta">v0.16.9 &middot; CLI</span>
+                            <span class="project-links">
+                                <a href="https://github.com/lukaszraczylo/agent-collab">GitHub</a>
+                            </span>
+                        </div>
+                        <p>Scope claims and a local merge queue for parallel coding agents</p>
+                        <div class="cmd">
+                            <pre><code>brew install --cask lukaszraczylo/taps/agent-collab</code></pre>
+                            <button class="copy-btn" type="button" onclick="copyCode(this)">Copy</button>
+                        </div>
+                    </li>
+
                     <!-- claude-switcher -->
                     <li class="project">
                         <div class="project-head">
@@ -301,6 +317,7 @@
                 <div class="cmd">
                     <pre><code>tap "lukaszraczylo/taps"
 <!-- BREWFILE_START -->
+cask "agent-collab"
 cask "claude-switcher"
 cask "harness-sync"
 cask "kportal"
